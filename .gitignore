@@ -1,0 +1,7 @@
+.venv*/
+__pycache__/
+*.pyc
+.DS_Store
+hand/ts_sensor_lib/
+models/custom.xml
+results/custom.*
