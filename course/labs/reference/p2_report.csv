@@ -1,0 +1,6 @@
+case,L_N,R_N,stage_mm,lift_mm,table_N,up_N,dual,raised,no_support,released,pass
+twin,2.5,2.5,39.9673,39.9643,0.0,1.962,True,True,True,True,True
+open,3.9006,3.9006,39.9673,39.9655,0.0,1.962,True,True,True,True,True
+slip,0.0,0.0,40.0,-0.0043,2.943,0.0,False,False,False,True,False
+rescue,4.4145,4.4145,39.9509,39.9469,0.0,2.943,True,True,True,True,True
+light,2.5,2.5,39.9673,39.9638,0.0,1.962,True,True,True,True,True

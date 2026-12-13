@@ -1,0 +1,27 @@
+<mujoco model="F1 - fixed test fixture">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep=".0005" gravity="0 0 0" integrator="implicitfast" cone="elliptic"/>
+  <default>
+    <joint type="hinge" axis="0 -1 0" damping=".005" armature=".00004" range="0 1.5"/>
+    <geom type="capsule" size=".004" friction=".20 .001 .0001" solref=".003 1" solimp=".98 .995 .001"/>
+    <site type="box" rgba="0 1 0 .15"/>
+  </default>
+  <worldbody>
+    <geom name="target" pos="0.032 0 -0.03" type="cylinder" zaxis="0 1 0" size=".016 .022" rgba=".95 .48 .14 1"/>
+    <body name="proximal">
+      <joint name="q1" stiffness=".060"/>
+      <geom name="link1" fromto="0 0 0 0 0 -.044" mass=".016" rgba=".22 .5 .69 1"/>
+      <site name="p1" pos="0 0 -.022" size=".006 .009 .027"/>
+      <body name="distal" pos="0 0 -.044">
+        <joint name="q2" stiffness="0.09"/>
+        <geom name="link2" fromto="0 0 0 0 0 -.032" mass=".010" rgba=".12 .72 .59 1"/>
+        <site name="p2" pos="0 0 -0.016" size=".006 .009 0.021"/>
+      </body>
+    </body>
+  </worldbody>
+  <tendon><fixed name="pull">
+    <joint joint="q1" coef=".006"/><joint joint="q2" coef="0.004"/>
+  </fixed></tendon>
+  <actuator><motor name="spool" tendon="pull" ctrllimited="true" ctrlrange="0 18"/></actuator>
+  <sensor><touch name="near" site="p1"/><touch name="far" site="p2"/></sensor>
+</mujoco>

@@ -4,6 +4,12 @@
 
 一只五指手用拇指和食指把 200 g 方盒抬起约 39.80 mm。一个更容易自己设计的双指平行四连杆机构完成同样的任务。两条路线均保留了模型、程序、原始信号与失败对照。所有位移和接触力均来自数值仿真。没有真实灵巧手或实物测力数据。
 
+## 从一根连杆到触觉抓取
+
+[16 周课程](https://fulei1232.github.io/griplab/course/) · [第 1 周](https://fulei1232.github.io/griplab/course/#week-1) · [F1 双节指动画](https://fulei1232.github.io/griplab/course/#lab) · [24 页讲义](https://fulei1232.github.io/griplab/GripLab-course.pdf) · [配套下载](https://fulei1232.github.io/griplab/#files)
+
+按 48 次练习独立重画 P2，检查配合、运动与受力，再用 F1 两节指比较回弹刚度和触觉测区，按法向力方向设计可换位拇指座。最后回到 P2 做样机评审、装配、标定和误差分析。[课程源码与实验说明](course/README.md) 随仓库提供。课程 ZIP 已包含 v1.0 主工程，下载后无需再单独下载主包。F1 为独立教学仿真和无源布局，未做自由物体抓取或硬件验证。
+
 ## 第一次打开
 
 1. 下载复现包，完整解压，在 Chrome 或 Edge 中打开 **打开实验台.html**。网页直接读取内嵌的位姿和曲线，无需联网、Python、ROS 或显卡计算环境。浏览器没有 WebGL 时可看 [演示视频](preview/GripLab.mp4)。
