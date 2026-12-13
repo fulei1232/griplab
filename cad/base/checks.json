@@ -1,0 +1,22 @@
+{
+  "columns": [
+    "file",
+    "solid_count",
+    "angle_deg",
+    "overlap_pairs"
+  ],
+  "poses": [
+    [
+      "P2_open",
+      39,
+      0.0,
+      0
+    ],
+    [
+      "P2_pinch",
+      39,
+      13.8865,
+      0
+    ]
+  ]
+}

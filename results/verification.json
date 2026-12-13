@@ -1,0 +1,109 @@
+{
+  "five_demo": {
+    "hold_height_mm": -21.14584353266418,
+    "peak_net_N": [
+      40.505804,
+      19.47038
+    ]
+  },
+  "five_article": {
+    "hold_height_mm": -2.8464514556191745,
+    "peak_net_N": [
+      20.289633,
+      37.449955
+    ]
+  },
+  "five_aligned": {
+    "hold_height_mm": 39.79929207323569,
+    "peak_net_N": [
+      2.6954276,
+      2.7497197
+    ]
+  },
+  "five_pads": {
+    "hold_height_mm": 39.72720951398136,
+    "peak_net_N": [
+      2.6948281,
+      3.0923807
+    ]
+  },
+  "TS_mean_local_N": [
+    2.390876442,
+    2.5421684480000004
+  ],
+  "twin": {
+    "lift_min_mm": 39.9643169,
+    "lift_mean_mm": 39.9643333,
+    "drift_mm": 3.27e-05,
+    "L_N": 2.500004,
+    "R_N": 2.4999959,
+    "force_RMSE_N": 4.1e-06,
+    "peak_N": 2.7212492,
+    "torque_Nm": 0.140841,
+    "tilt_deg": 0.0069981,
+    "weight_error_N": 0.0,
+    "release_mm": -0.0043045,
+    "success": 1
+  },
+  "open": {
+    "lift_min_mm": 39.9654462,
+    "lift_mean_mm": 39.9654626,
+    "drift_mm": 3.27e-05,
+    "L_N": 3.9005617,
+    "R_N": 3.9005535,
+    "force_RMSE_N": 1.4005576,
+    "peak_N": 4.1373232,
+    "torque_Nm": 0.2089131,
+    "tilt_deg": 0.0106613,
+    "weight_error_N": 0.0,
+    "release_mm": -0.0043045,
+    "success": 1
+  },
+  "light": {
+    "lift_min_mm": 39.9638325,
+    "lift_mean_mm": 39.9638478,
+    "drift_mm": 3.04e-05,
+    "L_N": 2.5000034,
+    "R_N": 2.4999965,
+    "force_RMSE_N": 3.5e-06,
+    "peak_N": 2.8093867,
+    "torque_Nm": 0.1209213,
+    "tilt_deg": 0.0073309,
+    "weight_error_N": 0.0,
+    "release_mm": -0.0043045,
+    "success": 1
+  },
+  "slip": {
+    "lift_min_mm": -0.0043045,
+    "lift_mean_mm": -0.0043045,
+    "drift_mm": 0.0,
+    "L_N": 0.0,
+    "R_N": 0.0,
+    "force_RMSE_N": 2.5,
+    "peak_N": 3.8173137,
+    "torque_Nm": 0.1850808,
+    "tilt_deg": 0.0226871,
+    "weight_error_N": 2.943,
+    "release_mm": -0.0043045,
+    "success": 0
+  },
+  "rescue": {
+    "lift_min_mm": 39.9469002,
+    "lift_mean_mm": 39.9469049,
+    "drift_mm": 9.5e-06,
+    "L_N": 4.4145041,
+    "R_N": 4.4144958,
+    "force_RMSE_N": 4.2e-06,
+    "peak_N": 4.7368555,
+    "torque_Nm": 0.2397408,
+    "tilt_deg": 0.0095746,
+    "weight_error_N": 0.0,
+    "release_mm": -0.0043045,
+    "success": 1
+  },
+  "sweep_success": {
+    "feedback": 24,
+    "open": 32,
+    "scheduled": 33
+  }
+}

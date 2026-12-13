@@ -1,0 +1,6 @@
+{
+  "link_mm": 50, "pitch_mm": 18, "base_half_span_mm": 45,
+  "shank_mm": 8, "depth_mm": 18, "pad_mm": 4, "pad_height_mm": 28,
+  "cube_mm": 50, "mass_g": 200, "mu": 0.8, "target_N": 2.5,
+  "lift_mm": 40, "step_s": 0.001, "E_MPa": 69000, "nu": 0.33
+}

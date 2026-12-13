@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>握持实验台 · GripLab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f6;color:#142e41;font:15px/1.65 "Noto Sans CJK SC","Microsoft YaHei",sans-serif}main,header>div{margin:auto;width:min(1320px,94vw)}header{background:#10283c;color:#ecf4fa}header>div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header>div{height:66px}.brand{font:bold 24px system-ui;letter-spacing:-1px}.brand b{color:#53d5bd}nav{display:flex;gap:26px}nav a{color:#c5d8e3;font-size:14px;text-decoration:none}h1,h2,p{margin:0}h1{font-size:27px;line-height:1.5;letter-spacing:-1px}h2{font-size:20px;margin:0 0 12px}p{color:#4c6577}small,.tiny{color:#6c8291;font:13px/1.6 system-ui,sans-serif}button,select{font:inherit;font-size:14px;color:inherit;border:1px solid #d4dfe6;border-radius:8px;background:white;padding:8px 13px;cursor:pointer}button:hover,select:hover{border-color:#068c80}button:focus-visible{outline:3px solid #1bc7aa}.title{padding:21px 0 17px}.title select{min-width:275px;font-weight:bold}.tag{font:bold 11px system-ui;letter-spacing:2px;color:#16867d}.cols{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(350px,1fr);gap:16px}.panel{background:white;border:1px solid #dde5eb;border-radius:16px;overflow:hidden}.stage{position:relative;height:clamp(380px,50vh,550px);background:linear-gradient(#eaf2f7,#e0edf1);touch-action:none;cursor:grab}.stage canvas{display:block}.hud{position:absolute;left:16px;top:15px;display:flex;gap:8px;align-items:center}.pill{background:#152f44;color:white;border-radius:6px;padding:5px 10px;font:600 13px system-ui}.pill.p{background:#defff3;color:#126457}#home{position:absolute;right:14px;top:14px;padding:5px 10px}.foot{position:absolute;bottom:9px;left:16px;font-size:12px;color:#415d71}.controls{padding:14px 16px;gap:13px}.controls input{flex:1;min-width:44px;accent-color:#138d83;cursor:pointer}.controls button{background:#123348;color:white;min-width:74px}.controls select{padding:6px 5px}.controls span{white-space:nowrap;font:13px 'DejaVu Sans Mono',monospace}.metrics{padding:19px 21px;display:flex;flex-direction:column;justify-content:space-evenly}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-bottom:12px;border-bottom:1px solid #e6ecef}.stats strong{display:block;font:bold clamp(21px,2.1vw,31px) system-ui;font-variant-numeric:tabular-nums}.stats small{display:block;font-size:13px}#v1{color:#04867f}#v2{color:#bf652c}#v3{color:#4467bb}.cap{font-weight:600;font-size:14px;padding-top:12px}.metrics canvas{width:100%;height:clamp(100px,15vh,164px)}.key{font-size:12px;font-weight:400;color:#667b8b}.note{margin:14px 0 34px;padding:16px 20px;border-left:4px solid #1da996;background:#e3f3ef;border-radius:5px;display:flex;gap:18px;color:#284c55}.note b{white-space:nowrap}.block{padding:26px;margin:16px 0 28px}.block p{font-size:14px}#maps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:20px 0}table{width:100%;border-spacing:3px;table-layout:fixed;font-size:13px;text-align:center}td{border-radius:4px;height:28px;font-weight:bold}td.y{background:#bce8df;color:#066456}td.n{background:#f7dac2;color:#983f18}th{font-weight:400;color:#506477}.metricname{font-size:14px;font-weight:bold}img{max-width:100%}.link{color:#06736e;text-decoration:none;font-weight:bold}.dark{background:#122c41;color:#edf6f9}.dark p{color:#c1d5dd}.dark .link{color:#72dfc4}.sub{margin:12px 0}footer{padding-bottom:32px;color:#637785;font-size:13px}.slug{font:600 12px system-ui;color:#acc4cf;letter-spacing:1px}#error{position:absolute;top:30%;padding:20px}
+@media(max-width:890px){.cols,#maps{grid-template-columns:1fr}.title{align-items:flex-start;flex-direction:column}.title select{width:100%}nav{gap:10px}nav a{font-size:12px}.slug,.foot{display:none}.stage{height:min(78vw,460px)}h1{font-size:24px}.note{display:block}.note b{display:block}.block{padding:16px}.controls{padding:10px;gap:6px}.controls span{font-size:11px}.controls button{min-width:58px;padding:7px}.stats strong{font-size:23px}header>div{height:56px}.brand{font-size:19px}.metrics{padding:14px}}
+</style>
+<header><div><div class="row"><div class="brand">Grip<b>Lab</b></div><span class="slug">抓取与触觉仿真 &nbsp; / &nbsp; MuJoCo 3.2.3</span></div><nav><a href="#replay">动作回放</a><a href="#compare">工况对比</a><a href="#stress">结构分析</a></nav></div></header>
+<main><div class="row title" id="replay"><div><div class="tag" id="tag"></div><h1 id="heading"></h1></div><select id="scenario" aria-label="选择工况"></select></div>
+<div class="cols"><div class="panel"><div class="stage" id="stage"><div class="hud"><span class="pill" id="mass"></span><span class="pill p" id="phase"></span></div><button id="home">复位视角</button><div class="foot">拖动旋转 · 滚轮缩放</div><div id="error" hidden>此浏览器没有启用 WebGL。可在项目目录中观看演示视频，曲线仍可拖动查看。</div></div>
+<div class="controls row"><button id="play">▶ 播放</button><input type="range" step=".005" min="0" max="6" value="0" id="scrub" aria-label="仿真时间"><span id="clock"></span><select id="speed" aria-label="回放倍速"><option value=".25">¼ 速</option><option value=".5">½ 速</option><option value="1" selected>1 倍</option><option value="2">2 倍</option></select></div></div>
+<div class="panel metrics">
+<div class="stats"><div><small id="l1"></small><strong id="v1"></strong></div><div><small id="l2"></small><strong id="v2"></strong></div><div><small>抬升 / mm</small><strong id="v3"></strong></div></div>
+<div class="row cap"><span id="forcehead">法向接触力 / N</span><span class="key" id="ref"></span></div><canvas id="force"></canvas><div class="row cap"><span>方盒竖直位移 / mm</span><span class="key">相对初始位置</span></div><canvas id="height"></canvas></div></div>
+<div class="note"><b id="hint"></b><span id="copy"></span></div>
+<section class="panel block" id="compare"><div class="tag">01 &nbsp; / &nbsp; LOAD TEST</div><h2>夹紧力有多大才够？</h2><p>基准双指机构在相同 36 组质量与摩擦条件下分别运行三种策略。每一行是方盒质量（g），每一列是摩擦系数 μ。✓ 通过，× 未通过。判据包括双侧接触、离桌高度、保持时的滑移和回放到桌面后的释放。</p>
+<div id="maps"></div>
+<p>固定角度在部分重载工况下能提供更大夹力。只追求成功次数，可能忽略对脆弱物体施力过大的风险。第三种策略用已知质量和摩擦系数估算所需夹力，每侧最低 2.5 N，最高 5 N。切换“滑落”和“提高目标力”可直接对照。</p></section>
+<section class="panel block" id="stress"><div class="tag">02 &nbsp; / &nbsp; FINITE ELEMENTS</div><h2>减重后，手指会多弯多少？</h2><p>基准和轻量结构在各自的动态载荷下，指体自由端横向位移约为 1.41 与 3.34 μm。下排给出基准指腹在相同约 2.5 N 法向载荷下的两种压头结果，色标各自独立。平面接触较均匀，圆柱接触集中在狭带内。</p><img src="FIELD_IMAGE" alt="两种指体应力和指腹接触压力分布"><p>上排为指体局部固支、指腹粘接的三维线弹性模型。下排另算刚性背衬上的弹性垫与刚性压头的无摩擦单边接触。峰值随网格变化，尚不能据此给出实物额定载荷。</p></section>
+<section class="panel block dark"><div class="tag" style="color:#53d5bd">03 &nbsp; / &nbsp; PROJECT</div><h2>从这一帧开始学</h2><p>先拖到约 3 秒，检查方盒是否离桌。再切换同一机构的不同控制策略，比较左右接触力。最后看轻量化方案的位移变化。此页使用预计算的刚体位姿与信号，修改设计参数、重新求解需使用项目包内的 Python 脚本。</p><p class="sub">以下文件在完整工程中可用，单独下载本页也能回放全部工况。</p>
+<div class="row" style="flex-wrap:wrap"><a class="link" href="README.md">学习手册 ↗</a><a class="link" href="cad/base/P2_open.step" download>基准装配 STEP ↓</a><a class="link" href="cad/light/P2_open.step" download>轻量装配 STEP ↓</a><a class="link" href="results/sweep.csv" download>全部工况 CSV ↓</a><a class="link" id="csv" download>当前曲线 CSV ↓</a></div></section>
+<footer>GripLab &nbsp;·&nbsp; 数值仿真教学案例 &nbsp;·&nbsp; 五指模型由 DexRobot 提供 &nbsp;·&nbsp; Three.js r160 &nbsp;·&nbsp; 未经实物标定</footer></main>
+<script>/*LIB*/</script><script>/*DATA*/</script>
+<script>
+const $=id=>document.getElementById(id);
+const options={
+five_aligned:['五指手 · 改进抓取','拇指与食指夹起方盒','DexHand021   /   NATIVE TOUCH','200 g','双侧都接触了吗？','对齐两指并调整触觉区域后，拇指和食指都能维持约 2.5 N。抬升命令为 40 mm，保持窗口内方盒平均升高约 39.80 mm。实际接触由简化碰撞体计算。',2.5],
+twin:['双指 · 力反馈','平行四连杆夹持与抬升','P2   /   FORCE CONTROL','200 g  ·  μ 0.80','看两条曲线的重合区','两边触觉信号几乎重合。保持阶段左右法向力各约 2.50 N，竖直摩擦力合计约 1.96 N，承担了方盒的重量。深色驱动器为预留空间。',2.5],
+light:['双指 · 轻量版','缩短连杆，减薄指体','P2 LIGHT   /   FORCE CONTROL','200 g  ·  μ 0.80','轻量化的代价','连杆孔距从 50 改为 42 mm，指体从 8 改为 6 mm，指腹从 4 改为 3 mm。仍能抓住方盒，局部有限元模型中的自由端位移增加。',2.5],
+five_pads:['五指手 · 他山感压区','七个感压区的法向力读数','DexHand021   /   TASHAN','200 g','传感器坐标会影响读数','启用拇指和食指各七个感压区，停用两处重复的末节胶囊碰撞。曲线显示插件的局部法向力。控制器使用接触点法向力之和，两者方向定义有差异。',null],
+five_demo:['五指手 · 官方动作','按预设角度合拢','DexHand021   /   OPEN LOOP','30 g','留意轻盒被挤走的瞬间','按公开示例的时间和角度控制关节。方盒起点高于台面，先下落再受到手指作用。蓝线是竖向变化，不能代表横向滑移。详细峰值请看 1 ms 原始记录。',null],
+five_article:['五指手 · 原文工况近似','接触建立与基座微抬','DexHand021   /   RECONSTRUCTION','200 g','为什么曲线与文章有差别？','沿用原文的预备关节角、方盒和基座微抬 2 mm 的设计。初始坐标、控制增益和终止逻辑按文意补全，未逐点复现原文图 5。此工况不用于判定稳定抓取。',null],
+open:['双指 · 固定角度','固定角度下的额外夹力','P2   /   FIXED ANGLE','200 g  ·  μ 0.80','与力反馈做同条件比较','基于几何接触角额外合拢 0.012 rad。保持时每侧约 3.90 N，同样成功抬升，但高于力反馈版的 2.50 N。',null],
+slip:['双指 · 滑落','当摩擦不足时','P2   /   LOSS OF CONTACT','300 g  ·  μ 0.40','只有手抬起了','每侧 2.5 N 时，静摩擦上限合计约 2 N，低于 2.94 N 的重力。手指失去接触后自动张开，防止回程二次挤压。',2.5],
+rescue:['双指 · 提高目标力','同一重物，调整目标力','P2   /   LOAD SCHEDULING','300 g  ·  μ 0.40','怎样挽回一次失败？','已知质量和摩擦系数时，用 1.2 倍静力下限设定夹力，本例每侧约 4.41 N。物体脆弱时还需单独给出可承受的上限。',4.4145]};
+for(const [k,v] of Object.entries(options))$('scenario').add(new Option(v[0],k));
+let scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(33,1,1,2000),renderer;
+try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;$('stage').appendChild(renderer.domElement)}catch(e){$('error').hidden=false}
+scene.add(new THREE.HemisphereLight(0xffffff,0xa9cce6,1.8));const key=new THREE.DirectionalLight(0xfff9ee,2.2);key.position.set(-180,190,420);key.castShadow=true;key.shadow.mapSize.set(1536,1536);Object.assign(key.shadow.camera,{top:270,bottom:-270,left:-270,right:270,near:5,far:850});key.shadow.bias=-.0004;key.shadow.normalBias=.18;scene.add(key);
+let rim=new THREE.DirectionalLight(0xcceaff,1.5);rim.position.set(250,-150,120);scene.add(rim);
+const mat=(color,metalness=.2)=>new THREE.MeshStandardMaterial({color,metalness,roughness:.46});
+const table=new THREE.Mesh(new THREE.PlaneGeometry(3200,3200),mat(0xc1d0db,0));table.receiveShadow=true;scene.add(table);
+let grid=new THREE.GridHelper(1200,60,0x7794ad,0x859cad);grid.rotation.x=Math.PI/2;grid.position.z=.05;grid.material.transparent=true;grid.material.opacity=.27;scene.add(grid);
+function unpack(str,type){let raw=atob(str),bytes=new Uint8Array(raw.length);for(let j=0;j<raw.length;j++)bytes[j]=raw.charCodeAt(j);return new type(bytes.buffer)}
+let cache={};function mesh(kind,k){
+const id=kind+k;if(cache[id])return cache[id];let [v,f]=DB.geo[kind][k],g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(unpack(v,Int16Array),x=>x*.01),3));g.setIndex(new THREE.BufferAttribute(unpack(f,Uint16Array),1));if(kind!='palm')g=g.toNonIndexed();g.computeVertexNormals();cache[id]=g;return g}
+let group,bones,trial,mode,track,sec=0,playing=false,len,angles,look,rad,dist,hand;
+function view(){let [a,e]=angles;let rr=dist*rad*Math.max(1,1.15/camera.aspect);camera.position.set(Math.sin(a)*Math.cos(e)*rr,Math.cos(a)*Math.cos(e)*rr,Math.sin(e)*rr).add(look);camera.up.set(0,0,1);camera.lookAt(look);if(renderer)renderer.render(scene,camera)}
+function home(){angles=hand?[.26,.25]:[2.78,.245];look=hand?new THREE.Vector3(0,0,113):new THREE.Vector3(0,0,82);rad=hand?500:365;dist=1;if(mode=='five_demo'){rad=590;look.z=123}view()}
+function resize(){let box=$('stage');camera.aspect=box.clientWidth/box.clientHeight;camera.updateProjectionMatrix();if(renderer)renderer.setSize(box.clientWidth,box.clientHeight);view();plotBase();draw(sec)}
+function load(k){
+ mode=k;trial=DB.cases[k];let opt=options[k];$('scenario').value=k;hand=trial.kind==='palm';
+ for(let [i,id] of ['heading','tag','mass','hint','copy'].entries())$(id).textContent=opt[i+1];
+ $('l1').textContent=(hand?'拇指':'左指')+' / N';$('l2').textContent=(hand?'食指':'右指')+' / N';$('ref').textContent=opt[6]?'目标 '+opt[6].toFixed(2)+' N / 侧':'各指独立读数';
+ $('forcehead').textContent=(mode=='five_pads'?'插件法向力':'法向接触力')+' / N';$('csv').href='results/'+k+(k=='five_pads'?'_TS':'')+'.csv';
+ if(group){scene.remove(group);group.traverse(o=>{if(o.isMesh){o.material.dispose();if(o.geometry.type==='BoxGeometry')o.geometry.dispose()}})}
+ group=new THREE.Group();scene.add(group);
+ bones=trial.order.map(()=>new THREE.Group());bones.forEach(b=>group.add(b));
+ for(let p of trial.parts){let obj=new THREE.Mesh(mesh(trial.kind,p.part),mat(p.color,p.part=='04_pad'?.02:.26));obj.position.set(...p.mm);if(p.flip)obj.rotation.z=Math.PI;obj.receiveShadow=obj.castShadow=true;bones[trial.order.indexOf(p.body)].add(obj)}
+ let w=trial.edge,block=new THREE.Mesh(new THREE.BoxGeometry(w,w,w),mat('#f49c39',.04));block.receiveShadow=block.castShadow=true;bones.at(-1).add(block);
+ track=unpack(trial.tracks,Float32Array);len=track.length/bones.length/7*.02;$('scrub').max=len;home();plotBase();draw(Math.min(3.05,len/2));setPlay(false)
+}
+let charts=[];
+function plotBase(){charts=[];for(let id of ['force','height']){
+ const cv=$(id),W=cv.width=cv.clientWidth*2,H=cv.height=cv.clientHeight*2,values=trial.signals,base=document.createElement('canvas');base.width=W;base.height=H;let c=base.getContext('2d'),force=id==='force';
+ const series=force?[1,2]:[3],all=values.flatMap(row=>series.map(i=>row[i])),ref=options[mode][6];
+ let mx=Math.max(force?3:5,...all,force?ref||0:0),mn=Math.min(0,...all);let unit=mx-mn>10?5:1;mx=Math.ceil(mx/unit)*unit;mn=Math.floor((mn>-.1?0:mn)/unit)*unit;
+ const x=t=>64+(W-94)*t/len,y=v=>H-42-(H-68)*(v-mn)/(mx-mn);
+ c.font='22px system-ui';c.fillStyle='#627888';c.textAlign='right';
+ for(let v of [mn,(mx+mn)/2,mx]){c.fillText(+v.toFixed(1),52,y(v)+7);c.strokeStyle='#dfe8ed';c.lineWidth=1.5;c.beginPath();c.moveTo(x(0),y(v));c.lineTo(x(len),y(v));c.stroke()}
+ c.textAlign='center';for(let t=0;t<=len;t+=len>9?2:1)c.fillText(t+'s',x(t),H-7);
+ if(force&&ref){c.strokeStyle='#76968e';c.setLineDash([9,8]);c.beginPath();c.moveTo(x(0),y(ref));c.lineTo(x(len),y(ref));c.stroke()}
+ for(let i of series){c.strokeStyle=['','#00887e','#cb6c28','#3f65be'][i];c.lineWidth=i==1?6:4;c.setLineDash(i==2?[11,10]:[]);c.beginPath();for(let v of values)c.lineTo(x(v[0]),y(v[i]));c.stroke()}
+ charts.push({cv,base,x,y,series});
+ cv.onclick=e=>{firstPlay=false;setPlay(false);draw((2*e.offsetX-64)/(W-94)*len)}
+}}
+function phase(t){
+ const seq=mode==='five_demo'?[[2,'就位'],[3,'等待'],[5,'合拢'],[6.5,'保持'],[9,'松开']]:mode==='five_article'?[[1,'就位'],[3,'合拢'],[6,'保持'],[9,'微抬'],[12,'回落'],[14,'观察']]:[[.85,'合拢'],[1.6,'夹持'],[2.6,'上抬'],[3.6,'保持'],[4.6,'放回'],[5,'停稳'],[7,'松开']];
+ if(mode==='slip'&&t>2.4)return '已失去接触';return seq.find(v=>t<v[0])[1]}
+function draw(t){
+ sec=Math.max(0,Math.min(t,len));if(mode==="five_demo"){let u=Math.max(0,1-sec/2.15);look.z=123+107*u;look.x=79*u;rad=590+415*u}let frame=Math.min(Math.floor(sec*50),Math.round(len*50)-1);const row=trial.signals[Math.min(Math.floor(sec*200),trial.signals.length-1)];
+ for(let i=0;i<bones.length;i++){let at=(frame*bones.length+i)*7;bones[i].position.fromArray(track,at);bones[i].quaternion.fromArray(track,at+3).normalize()}
+ $('phase').textContent=phase(sec);$('scrub').value=sec;$('clock').textContent=sec.toFixed(2)+' / '+len.toFixed(1)+' s';
+ for(let i of [1,2,3])$('v'+i).textContent=(Math.abs(row[i])<.005?0:row[i]).toFixed(2);
+ for(let {cv,base,x,y,series} of charts){let c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);c.drawImage(base,0,0);c.strokeStyle='#668396';c.lineWidth=2;c.beginPath();c.moveTo(x(sec),12);c.lineTo(x(sec),cv.height-38);c.stroke();for(let i of series){c.fillStyle=['','#00887e','#cb6c28','#3f65be'][i];c.beginPath();c.arc(x(sec),y(row[i]),7,0,Math.PI*2);c.fill()}}
+ view();
+}
+let firstPlay=true;let prev;function setPlay(yes){playing=yes;prev=performance.now();$('play').textContent=yes?'Ⅱ 暂停':'▶ 播放'}
+function loop(now){if(playing){draw(sec+(now-prev)*Number($('speed').value)/1000);if(sec>=len)setPlay(false)}prev=now;requestAnimationFrame(loop)}
+$('play').onclick=()=>{if(sec>=len||firstPlay)draw(0);firstPlay=false;setPlay(!playing)};$('home').onclick=home;$('scrub').oninput=e=>{firstPlay=false;setPlay(false);draw(+e.target.value)};$('scenario').onchange=e=>{firstPlay=false;load(e.target.value);draw(0);setPlay(true)};
+const st=$('stage');let grab;
+st.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;st.setPointerCapture(e.pointerId);grab=[e.clientX,e.clientY,...angles]};st.onpointermove=e=>{if(!grab)return;angles=[grab[2]+(e.clientX-grab[0])*.01,Math.max(.03,Math.min(1.52,grab[3]+(e.clientY-grab[1])*.01))];view()};st.onlostpointercapture=st.onpointerup=()=>grab=null;st.onwheel=e=>{e.preventDefault();dist=Math.min(2.4,Math.max(.36,dist*Math.exp(.001*e.deltaY)));view()};
+for(let [k,title] of Object.entries({feedback:'固定 2.5 N',open:'固定合拢角',scheduled:'按载荷设定夹力'})){
+ const a=DB.grid[k];let html='<div><div class="row metricname"><span>'+title+'</span><b>'+a.reduce((s,v)=>s+v,0)+' / 36</b></div><table><tr><th>g \\ μ</th>'+[.25,.4,.55,.7,.8,1].map(u=>'<th>'+u+'</th>').join('')+'</tr>';
+ for(let [i,m] of [100,150,200,250,300,400].entries())html+='<tr><th>'+m+'</th>'+a.slice(6*i,6*i+6).map(x=>'<td class="'+(x?'y':'n')+'">'+(x?'✓':'×')+'</td>').join('')+'</tr>';
+ $('maps').insertAdjacentHTML('beforeend',html+'</table></div>')}
+load('five_aligned');resize();window.onresize=resize;requestAnimationFrame(loop);
+</script></html>

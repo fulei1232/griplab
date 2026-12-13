@@ -1,0 +1,59 @@
+<mujoco model="P2">
+ <compiler angle="radian" autolimits="true"/>
+ <option timestep="0.001" solver="Newton" cone="elliptic" impratio="15" integrator="implicitfast" iterations="70" noslip_iterations="2" tolerance="1e-10"/>
+ <visual><global offwidth="1440" offheight="1080"/><map znear=".01" zfar="6"/></visual>
+ <default>
+   <joint damping=".002"/>
+   <geom density="2700" contype="2" conaffinity="1" solref=".004 1" solimp=".95 .995 .001" friction=".55 .001 .0001" condim="3"/>
+ </default>
+ <worldbody>
+    <light pos="-.2 -.4 .65" dir=".2 .45 -1" directional="true" diffuse=".82 .85 .89"/>
+    <geom name="table" type="box" size=".45 .45 .012" pos="0 0 -.012" rgba=".19 .26 .34 1" contype="1" conaffinity="3"/>
+    <body name="base" pos="0 0 0.11100000000000002">
+      <joint name="lift" type="slide" axis="0 0 1" damping="5"/>
+      <geom type="box" size="0.07100000000000001 0.009000000000000001 .007" rgba=".19 .27 .37 1"/>
+      
+      <body name="driveL" pos="-0.045 0 0">
+        <joint name="driveL" axis="0 -1 0" armature="0.0002"/>
+        <geom type="box" pos="0 -0.011000000000000001 -0.021" size=".0055 .0015 0.021" rgba=".20 .62 .72 1"/><geom type="cylinder" pos="0 -0.011000000000000001 0" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="cylinder" pos="0 -0.011000000000000001 -0.042" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="box" pos="0 0.011000000000000001 -0.021" size=".0055 .0015 0.021" rgba=".20 .62 .72 1"/><geom type="cylinder" pos="0 0.011000000000000001 0" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="cylinder" pos="0 0.011000000000000001 -0.042" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="cylinder" size=".002 0.014000000000000002" pos="0 0 0" zaxis="0 1 0" density="7800" rgba="1 .61 .21 1"/><geom type="cylinder" size=".002 0.014000000000000002" pos="0 0 -0.042" zaxis="0 1 0" density="7800" rgba="1 .61 .21 1"/>
+        
+        <body name="fingerL" pos="0 0 -0.042">
+          <joint name="wristL" axis="0 -1 0"/>
+          <geom name="headL" type="box" pos="-0.009000000000000001 0 0" size="0.015000000000000001 0.009000000000000001 .007" rgba=".22 .32 .42 1"/>
+          <geom name="neckL" type="box" pos="0 0 -.033" size="0.003 0.009000000000000001 .026" rgba=".77 .83 .9 1"/>
+          <geom name="padL" type="box" pos="0.0045000000000000005 0 -.044" size="0.0015 0.009000000000000001 0.014" density="1100" rgba=".06 .69 .60 1" friction="0.8 .0005 .0001" priority="2"/>
+          <site name="faceL" pos="0.006 0 -.044" size=".0015 0.009500000000000001 0.0145" type="box" rgba="0 0 0 0"/>
+        </body>
+      </body>
+      <body name="returnL" pos="-0.063 0 0">
+        <joint name="returnL" axis="0 -1 0" armature="1.5e-05"/>
+        <geom type="box" pos="0 -0.011000000000000001 -0.021" size=".0055 .0015 0.021" rgba=".22 .36 .55 1"/><geom type="cylinder" pos="0 -0.011000000000000001 0" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="cylinder" pos="0 -0.011000000000000001 -0.042" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="box" pos="0 0.011000000000000001 -0.021" size=".0055 .0015 0.021" rgba=".22 .36 .55 1"/><geom type="cylinder" pos="0 0.011000000000000001 0" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="cylinder" pos="0 0.011000000000000001 -0.042" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="cylinder" size=".002 0.014000000000000002" pos="0 0 0" zaxis="0 1 0" density="7800" rgba="1 .61 .21 1"/><geom type="cylinder" size=".002 0.014000000000000002" pos="0 0 -0.042" zaxis="0 1 0" density="7800" rgba="1 .61 .21 1"/>
+        
+      </body>
+      <body name="driveR" pos="0.045 0 0">
+        <joint name="driveR" axis="0 1 0" armature="0.0002"/>
+        <geom type="box" pos="0 -0.011000000000000001 -0.021" size=".0055 .0015 0.021" rgba=".20 .62 .72 1"/><geom type="cylinder" pos="0 -0.011000000000000001 0" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="cylinder" pos="0 -0.011000000000000001 -0.042" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="box" pos="0 0.011000000000000001 -0.021" size=".0055 .0015 0.021" rgba=".20 .62 .72 1"/><geom type="cylinder" pos="0 0.011000000000000001 0" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="cylinder" pos="0 0.011000000000000001 -0.042" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="cylinder" size=".002 0.014000000000000002" pos="0 0 0" zaxis="0 1 0" density="7800" rgba="1 .61 .21 1"/><geom type="cylinder" size=".002 0.014000000000000002" pos="0 0 -0.042" zaxis="0 1 0" density="7800" rgba="1 .61 .21 1"/>
+        
+        <body name="fingerR" pos="0 0 -0.042">
+          <joint name="wristR" axis="0 1 0"/>
+          <geom name="headR" type="box" pos="0.009000000000000001 0 0" size="0.015000000000000001 0.009000000000000001 .007" rgba=".22 .32 .42 1"/>
+          <geom name="neckR" type="box" pos="0 0 -.033" size="0.003 0.009000000000000001 .026" rgba=".77 .83 .9 1"/>
+          <geom name="padR" type="box" pos="-0.0045000000000000005 0 -.044" size="0.0015 0.009000000000000001 0.014" density="1100" rgba=".06 .69 .60 1" friction="0.8 .0005 .0001" priority="2"/>
+          <site name="faceR" pos="-0.006 0 -.044" size=".0015 0.009500000000000001 0.0145" type="box" rgba="0 0 0 0"/>
+        </body>
+      </body>
+      <body name="returnR" pos="0.063 0 0">
+        <joint name="returnR" axis="0 1 0" armature="1.5e-05"/>
+        <geom type="box" pos="0 -0.011000000000000001 -0.021" size=".0055 .0015 0.021" rgba=".22 .36 .55 1"/><geom type="cylinder" pos="0 -0.011000000000000001 0" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="cylinder" pos="0 -0.011000000000000001 -0.042" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="box" pos="0 0.011000000000000001 -0.021" size=".0055 .0015 0.021" rgba=".22 .36 .55 1"/><geom type="cylinder" pos="0 0.011000000000000001 0" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="cylinder" pos="0 0.011000000000000001 -0.042" zaxis="0 1 0" size=".0055 .0015" rgba=".29 .46 .62 1"/><geom type="cylinder" size=".002 0.014000000000000002" pos="0 0 0" zaxis="0 1 0" density="7800" rgba="1 .61 .21 1"/><geom type="cylinder" size=".002 0.014000000000000002" pos="0 0 -0.042" zaxis="0 1 0" density="7800" rgba="1 .61 .21 1"/>
+        
+      </body>
+    </body>
+    <body name="block" pos="0 0 0.025">
+      <freejoint name="object"/>
+      <geom name="block" type="box" size="0.025 0.025 0.025" mass="0.2" rgba=".99 .54 .15 1" contype="1" conaffinity="3"/>
+    </body>
+ </worldbody>
+ <equality><connect body1="returnL" body2="fingerL" anchor="0 0 -0.042" solref=".003 1" solimp=".999 .9999 .001"/><connect body1="returnR" body2="fingerR" anchor="0 0 -0.042" solref=".003 1" solimp=".999 .9999 .001"/></equality>
+ <actuator><position joint="lift" name="z" kp="60000" kv="250" forcerange="-100 100"/><position name="motorL" joint="driveL" kp="18" kv=".18" forcerange="-.5 .5" ctrlrange="-.04 .55"/><position name="motorR" joint="driveR" kp="18" kv=".18" forcerange="-.5 .5" ctrlrange="-.04 .55"/></actuator>
+ <sensor><touch site="faceL" name="touchL"/><touch site="faceR" name="touchR"/></sensor>
+</mujoco>

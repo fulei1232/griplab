@@ -1,0 +1,470 @@
+[
+  {
+    "part": "01_bridge",
+    "name": "01_bridge_1",
+    "mm": [
+      0,
+      0,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#374F68"
+  },
+  {
+    "part": "02_jaw",
+    "name": "02_jaw_1",
+    "mm": [
+      -45.0,
+      0,
+      69.0
+    ],
+    "flip": true,
+    "body": "fingerL",
+    "color": "#CDDCE6"
+  },
+  {
+    "part": "04_pad",
+    "name": "04_pad_1",
+    "mm": [
+      -39.0,
+      0,
+      25.0
+    ],
+    "flip": false,
+    "body": "fingerL",
+    "color": "#11B4A1"
+  },
+  {
+    "part": "07_motor_space",
+    "name": "07_motor_space_1",
+    "mm": [
+      -45,
+      32.0,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#293D51"
+  },
+  {
+    "part": "03_bar",
+    "name": "03_bar_1",
+    "mm": [
+      -45,
+      -11.0,
+      119
+    ],
+    "flip": false,
+    "body": "driveL",
+    "color": "#329BAF"
+  },
+  {
+    "part": "03_bar",
+    "name": "03_bar_2",
+    "mm": [
+      -45,
+      11.0,
+      119
+    ],
+    "flip": false,
+    "body": "driveL",
+    "color": "#329BAF"
+  },
+  {
+    "part": "05_pin",
+    "name": "05_pin_1",
+    "mm": [
+      -45,
+      0,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#D58D35"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_1",
+    "mm": [
+      -45,
+      -13.2,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_2",
+    "mm": [
+      -45,
+      13.2,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "05_pin",
+    "name": "05_pin_2",
+    "mm": [
+      -45.0,
+      0,
+      69.0
+    ],
+    "flip": false,
+    "body": "fingerL",
+    "color": "#D58D35"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_3",
+    "mm": [
+      -45.0,
+      -13.2,
+      69.0
+    ],
+    "flip": false,
+    "body": "fingerL",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_4",
+    "mm": [
+      -45.0,
+      13.2,
+      69.0
+    ],
+    "flip": false,
+    "body": "fingerL",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "03_bar",
+    "name": "03_bar_3",
+    "mm": [
+      -63,
+      -11.0,
+      119
+    ],
+    "flip": false,
+    "body": "returnL",
+    "color": "#39718C"
+  },
+  {
+    "part": "03_bar",
+    "name": "03_bar_4",
+    "mm": [
+      -63,
+      11.0,
+      119
+    ],
+    "flip": false,
+    "body": "returnL",
+    "color": "#39718C"
+  },
+  {
+    "part": "05_pin",
+    "name": "05_pin_3",
+    "mm": [
+      -63,
+      0,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#D58D35"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_5",
+    "mm": [
+      -63,
+      -13.2,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_6",
+    "mm": [
+      -63,
+      13.2,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "05_pin",
+    "name": "05_pin_4",
+    "mm": [
+      -63.0,
+      0,
+      69.0
+    ],
+    "flip": false,
+    "body": "fingerL",
+    "color": "#D58D35"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_7",
+    "mm": [
+      -63.0,
+      -13.2,
+      69.0
+    ],
+    "flip": false,
+    "body": "fingerL",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_8",
+    "mm": [
+      -63.0,
+      13.2,
+      69.0
+    ],
+    "flip": false,
+    "body": "fingerL",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "02_jaw",
+    "name": "02_jaw_2",
+    "mm": [
+      45.0,
+      0,
+      69.0
+    ],
+    "flip": false,
+    "body": "fingerR",
+    "color": "#CDDCE6"
+  },
+  {
+    "part": "04_pad",
+    "name": "04_pad_2",
+    "mm": [
+      39.0,
+      0,
+      25.0
+    ],
+    "flip": false,
+    "body": "fingerR",
+    "color": "#11B4A1"
+  },
+  {
+    "part": "07_motor_space",
+    "name": "07_motor_space_2",
+    "mm": [
+      45,
+      32.0,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#293D51"
+  },
+  {
+    "part": "03_bar",
+    "name": "03_bar_5",
+    "mm": [
+      45,
+      -11.0,
+      119
+    ],
+    "flip": false,
+    "body": "driveR",
+    "color": "#329BAF"
+  },
+  {
+    "part": "03_bar",
+    "name": "03_bar_6",
+    "mm": [
+      45,
+      11.0,
+      119
+    ],
+    "flip": false,
+    "body": "driveR",
+    "color": "#329BAF"
+  },
+  {
+    "part": "05_pin",
+    "name": "05_pin_5",
+    "mm": [
+      45,
+      0,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#D58D35"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_9",
+    "mm": [
+      45,
+      -13.2,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_10",
+    "mm": [
+      45,
+      13.2,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "05_pin",
+    "name": "05_pin_6",
+    "mm": [
+      45.0,
+      0,
+      69.0
+    ],
+    "flip": false,
+    "body": "fingerR",
+    "color": "#D58D35"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_11",
+    "mm": [
+      45.0,
+      -13.2,
+      69.0
+    ],
+    "flip": false,
+    "body": "fingerR",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_12",
+    "mm": [
+      45.0,
+      13.2,
+      69.0
+    ],
+    "flip": false,
+    "body": "fingerR",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "03_bar",
+    "name": "03_bar_7",
+    "mm": [
+      63,
+      -11.0,
+      119
+    ],
+    "flip": false,
+    "body": "returnR",
+    "color": "#39718C"
+  },
+  {
+    "part": "03_bar",
+    "name": "03_bar_8",
+    "mm": [
+      63,
+      11.0,
+      119
+    ],
+    "flip": false,
+    "body": "returnR",
+    "color": "#39718C"
+  },
+  {
+    "part": "05_pin",
+    "name": "05_pin_7",
+    "mm": [
+      63,
+      0,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#D58D35"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_13",
+    "mm": [
+      63,
+      -13.2,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_14",
+    "mm": [
+      63,
+      13.2,
+      119
+    ],
+    "flip": false,
+    "body": "base",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "05_pin",
+    "name": "05_pin_8",
+    "mm": [
+      63.0,
+      0,
+      69.0
+    ],
+    "flip": false,
+    "body": "fingerR",
+    "color": "#D58D35"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_15",
+    "mm": [
+      63.0,
+      -13.2,
+      69.0
+    ],
+    "flip": false,
+    "body": "fingerR",
+    "color": "#F6BC59"
+  },
+  {
+    "part": "06_ring",
+    "name": "06_ring_16",
+    "mm": [
+      63.0,
+      13.2,
+      69.0
+    ],
+    "flip": false,
+    "body": "fingerR",
+    "color": "#F6BC59"
+  }
+]

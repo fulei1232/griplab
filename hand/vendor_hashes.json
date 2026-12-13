@@ -1,0 +1,7 @@
+{
+  "linux/TSensor.so": "bb7254cc094761d3e90a376442e4e49b9dc616fb5abcfe83fd868ee40319e8f4",
+  "win/TSensor.pyd": "f8ec4ad2df371b828054bab18f56993704f1e8d5d9ac6124df8dd38b0dc34910",
+  "win/libgcc_s_seh-1.dll": "a6bc3242e41c50f0594312f76f7c43c97ff1afd85abc3adcc4386357039e6557",
+  "win/libstdc++-6.dll": "352066d5d8256bc1e0a43d6f0460065a615d031838314664aec9990a3d273962",
+  "win/libwinpthread-1.dll": "0836f647754e14c65687c4f259d3155ad7390aa7ec1af02417cd421dc2c93b51"
+}
