@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GripLab · 灵巧手抓取与触觉仿真</title>
+<meta name="description" content="可交互的五指灵巧手与双指机械夹具。回放 MuJoCo 接触力、查看有限元结果、估算实物预算并下载复现工程。">
+<meta name="theme-color" content="#0b0f12"><link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css"><script defer src="three.min.js"></script><script defer src="data.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="#"><img src="mark.svg" alt="">GripLab</a><nav><a href="#experiment">抓取实验</a><a href="#design">结构设计</a><a href="#budget">配件与预算</a><a href="#files">下载</a></nav><a class="git" href="https://github.com/fulei1232/griplab">GitHub &nbsp; ↗</a></div></header>
+<main>
+<section class="hero" id="experiment"><div class="wrap heroGrid">
+<div class="intro"><div class="label"><i></i> MUJOCO &nbsp; / &nbsp; CONTACT LAB &nbsp; 01</div>
+<h1>灵巧手抓取<br><span>与触觉仿真</span></h1>
+<p>夹起一个 200 克的方盒，需要多大的力？转动模型，观察两侧指尖的接触力，再换一组载荷，看看方盒什么时候会滑落。</p>
+<div class="actions"><a class="btn prime" href="lab.html">进入实验台 <b>↗</b></a><a class="btn" href="GripLab-v1.0.zip" download>下载完整工程 <b>↓</b></a></div>
+<div class="fine">v1.0 &nbsp;·&nbsp; 9 组动作回放 &nbsp;·&nbsp; 145 个仿真工况</div>
+</div>
+<div class="sim">
+<div class="tabs" id="tabs"><button class="on" data-id="five_aligned">五指捏合</button><button data-id="twin">双指夹持</button><button data-id="slip">滑落</button><button data-id="rescue">提高夹力</button></div>
+<div id="view"><div class="fallback" id="fallback"><img src="poster.webp" alt="五指灵巧手提起橙色方盒"><a href="GripLab.mp4">看完整仿真视频 ↗</a></div></div>
+<div class="overlay"><div class="Read"><em id="phase">保持</em><span id="desc">DEXHAND021</span></div><button id="reset" aria-label="复位三维视角" title="复位视角">⟲</button></div>
+<div class="hint">拖动旋转 &nbsp; / &nbsp; 滚轮缩放</div>
+<div class="telemetry">
+<div class="channels"><div><small id="lname">拇指</small><strong id="left">2.49</strong> N</div><div><small id="rname">食指</small><strong id="right">2.49</strong> N</div><div><small>抬升</small><strong id="height">39.8</strong> mm</div></div>
+<div class="timeline"><button id="toggle" aria-label="播放或暂停">Ⅱ</button><input id="time" aria-label="仿真时间" min="0" max="6" step=".005" type="range" value="3"><span id="timer">3.00 / 6 s</span></div></div>
+</div>
+</div></section>
+<div class="wrap">
+<section class="numbers"><div><strong>39.80 <span>mm</span></strong>五指模型 · 平均抬升</div><div><strong>2.50 <span>N / 侧</span></strong>双指夹具 · 保持力</div><div><strong>16.92 <span>g</span></strong>轻量版 · 结构减重</div><div><strong>2.36 <span>倍</span></strong>轻量版 · 指端弯曲位移比</div></section>
+<section id="design" class="section"><div class="label">02 &nbsp; / &nbsp; ENGINEERING</div><h2>从运动到受力</h2><div class="pair">
+<article class="assembly"><div id="exploded"><span class="caption">P2 &nbsp; / &nbsp; 39 个实体</span><div class="scaffold">P2</div></div>
+<div class="explodeLine"><span>装配</span><input id="gap" type="range" min="0" max="1" step=".01" value=".45" aria-label="分解程度"><span>分解</span></div>
+<div class="text"><h3>双指平行四连杆</h3><p>拖动滑块分解夹具。每侧一个驱动关节带动平行杆，让指腹在合拢时保持近似平行。基准版张开间距 74 mm，夹住 50 mm 方盒时理论转角约 13.89°。</p><a href="P2_open.step" download>下载 STEP 装配体 ↓</a></div></article>
+<article><a class="plot" href="summary.png"><img loading="lazy" src="summary.png" alt="局部指体应力和指腹压力云图"></a><div class="text"><h3>减重之后，手指会多弯多少？</h3><p>指体厚度从 8 mm 降到 6 mm，连杆和指腹也做了调整。在各自的仿真载荷下，局部指体自由端位移从 1.41 μm 增至 3.34 μm。指腹压力图的两列使用各自的色标。</p><a href="https://github.com/fulei1232/griplab/tree/main/fea">查看有限元文件 ↗</a></div></article>
+</div>
+<div class="compare"><div><div class="label">TEST &nbsp; / &nbsp; 300 g &nbsp;·&nbsp; μ = 0.40</div><h3>同一个方盒，两种结果</h3><p>把质量提高到 300 g，每侧只夹 2.5 N 时，摩擦力不足以托起方盒。已知质量和摩擦系数后，把每侧目标调到 4.41 N，再看一次。</p><div class="links"><button data-go="slip">看滑落 ↑</button><button data-go="rescue">看重新夹起 ↑</button></div></div>
+<div class="bars"><small>同一组 36 个质量与摩擦工况 · 通过次数</small>
+<div><span>恒定 2.5 N</span><u style="--w:66.67%"></u><b>24</b></div><div><span>固定合拢角</span><u style="--w:88.89%"></u><b>32</b></div><div><span>按载荷调力</span><u style="--w:91.67%"></u><b>33</b></div>
+<small>若物体易碎，还需要限制夹持力。以上只评价抓取与释放。</small></div></div>
+</section>
+<section class="section" id="budget"><div class="label">03 &nbsp; / &nbsp; BUILD COST</div><h2>做一套双指样机要多少钱？</h2>
+<div class="budget"><div class="cost"><div class="sticky"><small>P2 &nbsp; / &nbsp; 单套预计支出</small><h3 id="total">¥596 – 881</h3><label class="switch"><input type="checkbox" id="lift"> 包含电动升降机构</label><p>默认手动抬升，外协打印塑料结构件。改数量或单价可重算。未含人工、设备购置、商业五指手或他山阵列。</p><div class="links"><button id="export">导出清单 ↓</button><button id="restore">恢复参考价</button></div></div></div>
+<div class="sheet"><div class="brow head"><span>配件 / 点击查看来源</span><span>数量</span><span>低单价</span><span>高单价</span></div><div id="parts"></div><p class="tiny">人民币 · 零售参考与工程估价，实际以询价为准。薄膜传感器只做单点力反馈，需标定。未勾选升降时，最后一项不计入合计。</p></div></div>
+<aside><b>打印前先核对尺寸</b>　参考舵机尺寸为 45.2 × 24.7 × 35 mm，超过原支架的预留空间。工程包另附外廓检查版。支架孔位、舵盘联接、传感器走线和胶垫均需按实物调整。塑料打印件不能直接沿用铝合金分析结果。</aside>
+</section>
+<section class="section" id="files"><div class="label">04 &nbsp; / &nbsp; REPRODUCE</div><h2>下载与复现</h2>
+<div class="downloads">
+<a class="bundle" href="GripLab-v1.0.zip" download><b>完整工程包 <i>↓</i></b><span>源码、模型、CAD、仿真数据、离线实验台及手册</span><small>ZIP &nbsp; / &nbsp; v1.0</small></a>
+<a href="lab.html"><b>交互实验台 <i>↗</i></b><span>旋转视角，逐段查看动作与同步曲线</span><small>WEBGL &nbsp; / &nbsp; 9 CASES</small></a>
+<a href="GripLab.mp4"><b>演示视频 <i>↗</i></b><span>捏合、抬升、滑落与重新抓稳</span><small>MP4 &nbsp; / &nbsp; 24 s</small></a>
+<a href="budget.csv" download><b>配件预算 <i>↓</i></b><span>单价、数量、估价依据及来源</span><small>CSV &nbsp; / &nbsp; RMB</small></a>
+<a href="sweep.csv" download><b>仿真数据 <i>↓</i></b><span>载荷、偏心、结构尺寸和时间步长</span><small>CSV &nbsp; / &nbsp; 145 RUNS</small></a>
+<a href="https://github.com/fulei1232/griplab#readme"><b>复现手册 <i>↗</i></b><span>从第一次运行到修改夹持参数</span><small>GITHUB &nbsp; / &nbsp; README</small></a>
+</div>
+<p class="tiny">解压后打开「打开实验台.html」即可离线回放。重新求解需要 Python。厂商插件仅在选用他山实验时从上游获取。<a href="SHA256.txt">校验下载文件 ↗</a></p>
+</section>
+<footer><div class="logo"><img src="mark.svg" alt="">GripLab</div><p>基于 <a href="https://github.com/DexRobot/dexrobot_mujoco">DexRobot</a> 的独立教学项目。数值结果来自仿真，未做实物验证。<br>原文工况按公开信息近似重建，首页展示改进方案。<a href="https://github.com/fulei1232/griplab/blob/main/NOTICE.md">来源与许可 ↗</a></p><a href="#">回到顶部 ↑</a></footer></div></main></body></html>
